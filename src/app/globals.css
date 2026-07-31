@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-dark: #09070f;
+    --card-bg: rgba(22, 17, 34, 0.7);
+    --pink-primary: #ff7597;
+    --pink-glow: rgba(255, 117, 151, 0.35);
+    --cream-light: #fffdfa;
+    --lavender-soft: #e2d9f3;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--cream-light);
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    overflow-x: hidden;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Custom Handwriting Font Class */
+.font-handwriting {
+  font-family: var(--font-caveat, 'Caveat', 'Dancing Script', cursive);
+}
+
+.font-outfit {
+  font-family: var(--font-outfit, 'Outfit', sans-serif);
+}
+
+/* Glassmorphic card utility */
+.glass-card {
+  background: rgba(25, 18, 38, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 182, 204, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-card-pink {
+  background: rgba(255, 117, 151, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 117, 151, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(255, 117, 151, 0.15);
+}
+
+.glass-button {
+  background: linear-gradient(135deg, rgba(255, 117, 151, 0.9), rgba(225, 87, 137, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 20px rgba(255, 117, 151, 0.4);
+}
+
+/* Sticky Polaroid aesthetic */
+.polaroid-frame {
+  background: #fffdfa;
+  color: #1a1a1a;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+/* Washi Tape Strip */
+.washi-tape {
+  background: rgba(255, 225, 235, 0.7);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  backdrop-filter: blur(2px);
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Pulse Glow Animation */
+@keyframes heartPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.animate-heart-pulse {
+  animation: heartPulse 1.8s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+/* Sparkle Float */
+@keyframes floatSparkle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-8px) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+.animate-float {
+  animation: floatSparkle 3s ease-in-out infinite;
+}
+
+/* Subtle Shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #fff 0%, #ffb7c5 50%, #fff 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
