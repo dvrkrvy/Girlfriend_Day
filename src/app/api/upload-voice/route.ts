@@ -1,6 +1,4 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
 
 export async function POST(req: Request) {
   try {
@@ -11,34 +9,42 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: 'No audio file found' }, { status: 400 });
     }
 
-    const buffer = Buffer.from(await audioFile.arrayBuffer());
-    
-    // Create uploads directory if it doesn't exist
-    const uploadDir = path.join(process.cwd(), 'public', 'uploads');
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
-    }
-    
-    // Generate filename based on timestamp
-    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    const filename = `voicenote_${timestamp}.webm`;
-    const filePath = path.join(uploadDir, filename);
-    
-    // Write file
-    fs.writeFileSync(filePath, buffer);
-    
-    // Log prominently
+    // Log prominently to console
     console.log('\n\x1b[36m%s\x1b[0m', '========================================');
-    console.log('\x1b[35m%s\x1b[0m', '🎤 NEW VOICE NOTE RECEIVED:');
-    console.log('\x1b[32m%s\x1b[0m', `Saved to: ${filePath}`);
+    console.log('\x1b[35m%s\x1b[0m', '🎤 NEW VOICE NOTE RECEIVED!');
+    
+    // Send to Telegram if credentials exist
+    const botToken = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_CHAT_ID;
+    
+    if (botToken && chatId) {
+      console.log('\x1b[32m%s\x1b[0m', 'Forwarding audio to Telegram...');
+      const telegramFormData = new FormData();
+      telegramFormData.append("chat_id", chatId);
+      // We need to construct a new Blob from the file buffer so we can name it
+      const buffer = Buffer.from(await audioFile.arrayBuffer());
+      telegramFormData.append("voice", new Blob([buffer]), "voicenote.webm");
+      
+      const response = await fetch(`https://api.telegram.org/bot${botToken}/sendVoice`, {
+        method: "POST",
+        body: telegramFormData
+      });
+
+      if (!response.ok) {
+        console.error("Telegram API Error:", await response.text());
+      } else {
+        console.log('\x1b[32m%s\x1b[0m', 'Successfully sent to Telegram!');
+      }
+    } else {
+      console.log('\x1b[33m%s\x1b[0m', 'No Telegram credentials found. Skipping upload.');
+    }
     console.log('\x1b[36m%s\x1b[0m', '========================================\n');
     
     return NextResponse.json({ 
-      success: true, 
-      url: `/uploads/${filename}`
+      success: true 
     });
   } catch (err) {
     console.error('Error saving voice note:', err);
-    return NextResponse.json({ success: false, error: 'Failed to save voice note' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Failed to process voice note' }, { status: 500 });
   }
 }

@@ -13,6 +13,31 @@ export async function POST(req: Request) {
     }
     console.log('\x1b[36m%s\x1b[0m', '========================================\n');
     
+    // Send to Telegram if credentials exist
+    const botToken = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_CHAT_ID;
+    
+    if (botToken && chatId) {
+      let text = `💌 <b>Girlfriend Day Action</b>\n\n<b>Action:</b> ${body.action}`;
+      if (body.details) {
+        text += `\n<b>Details:</b> <code>${JSON.stringify(body.details)}</code>`;
+      }
+      
+      const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: text,
+          parse_mode: "HTML"
+        })
+      });
+
+      if (!response.ok) {
+         console.error("Telegram Error:", await response.text());
+      }
+    }
+
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error('Error in track route:', err);
