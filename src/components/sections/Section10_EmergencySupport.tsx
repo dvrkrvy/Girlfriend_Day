@@ -214,10 +214,10 @@ export const Section10_EmergencySupport: React.FC = () => {
                 <button
                   onClick={() => {
                     const actionText = selectedSupport.actionText;
-                    if (actionText === "Vent to me" || actionText === "Send Kiss") {
-                      window.open("https://ig.me/m/raygottaslay", "_blank");
-                    } else if (actionText === "Call Ray") {
+                    if (actionText === "Call Ray") {
                       window.location.href = "tel:+917847943875";
+                    } else {
+                      window.open("https://ig.me/m/raygottaslay", "_blank");
                     }
                     setSelectedSupport(null);
                   }}
